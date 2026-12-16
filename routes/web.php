@@ -63,13 +63,17 @@ Route::get('/', fn() => redirect('/inner'));
 Route::controller(PeminjamanController::class)->group(function () {
     Route::get('/inner', 'inner');
     Route::get('/left', 'left');
+    Route::get('/right', 'right');
     Route::get('/relasi', 'relasi');
     Route::get('/aktif', 'aktif');
     Route::get('/jumlah', 'jumlah');
+    Route::get('/', function () {
+    return view('peminjaman.index');
 });
-
-
+});
 use App\Http\Controllers\CategoryController;
 
 Route::resource('categories', CategoryController::class)
     ->except(['show']);
+
+ 
